@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Prototipo B192 — Predicción de Quiebre de Stock{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="academic-banner" role="note" aria-label="Aviso de prototipo académico">
+    <span class="banner-badge">POF / CRISP-DM</span>
+    <span>{{ nota_banner }}</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">B192</div>
+        <div>
+          <h1 class="site-title">Control Preventivo de Quiebre de Stock (7 días)</h1>
+          <p class="site-subtitle">Sistema de Gestión de Inventario y Proveedores Externos · Caso de estudio académico Almacenes Éxito S.A.</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="{{ url_for('vista_individual') }}" class="nav-link {% if active_page == 'individual' %}active{% endif %}">
+          Predicción individual
+        </a>
+        <a href="{{ url_for('vista_lote') }}" class="nav-link {% if active_page == 'lote' %}active{% endif %}">
+          Predicción por lote
+        </a>
+        <a href="{{ url_for('vista_modelo') }}" class="nav-link {% if active_page == 'modelo' %}active{% endif %}">
+          Acerca del modelo
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% if not service_ready %}
+    <div class="alert alert-danger" role="alert">
+      <strong>Servicio de inferencia no disponible:</strong> No fue posible cargar los artefactos del modelo entrenado.
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Prototipo académico B192</strong> — Datos 100 % sintéticos (no conectado a ERP/WMS). Horizonte de predicción: próximos 7 días.</p>
+      <p class="footer-meta">Modelo activo: {{ metadatos.get('algoritmo_activo', 'N/D') }} · Versión {{ metadatos.get('version_modelo', 'N/D') }}</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
