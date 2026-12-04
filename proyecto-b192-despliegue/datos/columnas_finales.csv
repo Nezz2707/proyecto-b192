@@ -1,0 +1,33 @@
+variable_final
+stock_actual
+stock_minimo
+ventas_prom_diaria_30d
+ventas_ult_7d
+lead_time_dias
+mermas_30d_unid
+ajustes_manuales_30d
+costo_unitario
+cobertura_dias
+ratio_stock_minimo
+presion_reposicion
+tasa_merma_30d
+lead_time_std_dias
+tasa_incumplimiento_prov
+dias_desde_ultima_reposicion
+tendencia_ventas_7d
+mes
+promocion_activa
+pedido_en_transito
+clase_abc
+categoria_Alimentos
+categoria_Aseo
+categoria_Bebidas
+categoria_Desconocida
+categoria_Electrónica
+categoria_Ferretería
+categoria_Papelería
+categoria_Textil
+bodega_Bodega Central
+bodega_Bodega Norte
+bodega_Bodega Oriente
+bodega_Bodega Sur

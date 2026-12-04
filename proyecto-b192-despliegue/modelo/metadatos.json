@@ -1,0 +1,559 @@
+{
+  "version_modelo": "2.0.0-temporal",
+  "fecha_entrenamiento": "2026-12-04 00:20:40",
+  "alcance": "Prototipo académico B192 — datos 100 % sintéticos. No destinado a decisiones operativas reales.",
+  "algoritmo_activo": "LinearSVC",
+  "parametros": {
+    "C": 0.1,
+    "class_weight": "balanced",
+    "max_iter": 10000,
+    "dual": "auto",
+    "random_state": 42
+  },
+  "semilla": 42,
+  "variable_objetivo": {
+    "nombre": "quiebre_stock_7d",
+    "definicion": "1 = quiebre simulado en menos de 7 días antes de reposición; 0 = no quiebre según la etiqueta.",
+    "horizonte_dias": 7
+  },
+  "num_caracteristicas": 32,
+  "columnas_modelo": [
+    "stock_actual",
+    "stock_minimo",
+    "ventas_prom_diaria_30d",
+    "ventas_ult_7d",
+    "lead_time_dias",
+    "mermas_30d_unid",
+    "ajustes_manuales_30d",
+    "costo_unitario",
+    "cobertura_dias",
+    "ratio_stock_minimo",
+    "presion_reposicion",
+    "tasa_merma_30d",
+    "lead_time_std_dias",
+    "tasa_incumplimiento_prov",
+    "dias_desde_ultima_reposicion",
+    "tendencia_ventas_7d",
+    "mes",
+    "promocion_activa",
+    "pedido_en_transito",
+    "clase_abc",
+    "categoria_Alimentos",
+    "categoria_Aseo",
+    "categoria_Bebidas",
+    "categoria_Desconocida",
+    "categoria_Electrónica",
+    "categoria_Ferretería",
+    "categoria_Papelería",
+    "categoria_Textil",
+    "bodega_Bodega Central",
+    "bodega_Bodega Norte",
+    "bodega_Bodega Oriente",
+    "bodega_Bodega Sur"
+  ],
+  "ajuste_dominio_preprocesamiento": "Vallas IQR (k=2.0 sobre log1p por categoría) aplicadas solo en cola superior (upper_only_iqr=True) para preservar registros válidos de stock bajo (0-15 unidades); protección de denominadores cero en derivadas; linaje separado del vector.",
+  "versiones_librerias": {
+    "python": "3.13.5",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0",
+    "flask": "3.1.3"
+  },
+  "datos_crudos": {
+    "filas_crudas": 6090,
+    "duplicados_id_registro": 90,
+    "filas_unicas": 6000,
+    "positivos_unicos": 1281,
+    "prevalencia_unica": 0.2135,
+    "fecha_min": "2026-01-04",
+    "fecha_max": "2026-06-28",
+    "semanas_totales": 26
+  },
+  "particion_temporal": {
+    "train_filas": 4583,
+    "train_positivos": 959,
+    "train_prevalencia": 0.209252,
+    "train_fecha_min": "2026-01-04",
+    "train_fecha_max": "2026-05-17",
+    "train_semanas": 20,
+    "test_filas": 1417,
+    "test_positivos": 322,
+    "test_prevalencia": 0.227241,
+    "test_fecha_min": "2026-05-24",
+    "test_fecha_max": "2026-06-28",
+    "test_semanas": 6,
+    "separacion_dias": 7,
+    "categorias_nuevas_en_test": [],
+    "meses_train": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "meses_test": [
+      5,
+      6
+    ],
+    "meses_nuevos_en_test": [
+      6
+    ]
+  },
+  "cv_cronologica_folds": [
+    {
+      "fold": 1,
+      "train_filas": 1850,
+      "val_filas": 920,
+      "train_hasta": "2026-02-22",
+      "val_desde": "2026-03-01",
+      "val_hasta": "2026-03-22",
+      "val_positivos": 205,
+      "val_negativos": 715
+    },
+    {
+      "fold": 2,
+      "train_filas": 2770,
+      "val_filas": 908,
+      "train_hasta": "2026-03-22",
+      "val_desde": "2026-03-29",
+      "val_hasta": "2026-04-19",
+      "val_positivos": 190,
+      "val_negativos": 718
+    },
+    {
+      "fold": 3,
+      "train_filas": 3678,
+      "val_filas": 905,
+      "train_hasta": "2026-04-19",
+      "val_desde": "2026-04-26",
+      "val_hasta": "2026-05-17",
+      "val_positivos": 166,
+      "val_negativos": 739
+    }
+  ],
+  "metricas_cv_cronologica": {
+    "DummyClassifier": {
+      "recall_media": 0.0,
+      "recall_std": 0.0,
+      "precision_media": 0.0,
+      "f1_media": 0.0,
+      "pr_auc_media": 20.52,
+      "pr_auc_std": 1.63,
+      "roc_auc_media": 50.0
+    },
+    "LinearSVC": {
+      "recall_media": 90.98,
+      "recall_std": 2.38,
+      "precision_media": 58.94,
+      "f1_media": 71.32,
+      "pr_auc_media": 82.89,
+      "pr_auc_std": 2.52,
+      "roc_auc_media": 94.0
+    },
+    "KNeighborsClassifier": {
+      "recall_media": 48.36,
+      "recall_std": 1.68,
+      "precision_media": 75.55,
+      "f1_media": 58.91,
+      "pr_auc_media": 70.18,
+      "pr_auc_std": 1.68,
+      "roc_auc_media": 88.01
+    },
+    "RandomForestClassifier": {
+      "recall_media": 72.05,
+      "recall_std": 2.73,
+      "precision_media": 74.09,
+      "f1_media": 73.02,
+      "pr_auc_media": 81.82,
+      "pr_auc_std": 4.09,
+      "roc_auc_media": 93.43
+    }
+  },
+  "metricas_test_temporal": {
+    "DummyClassifier": {
+      "pr_auc": 22.72,
+      "roc_auc": 50.0,
+      "accuracy": 77.28,
+      "precision": 0.0,
+      "recall": 0.0,
+      "especificidad": 100.0,
+      "f1": 0.0,
+      "matriz_confusion": {
+        "tn": 1095,
+        "fp": 0,
+        "fn": 322,
+        "tp": 0
+      }
+    },
+    "LinearSVC": {
+      "pr_auc": 89.23,
+      "roc_auc": 96.03,
+      "accuracy": 89.77,
+      "precision": 71.53,
+      "recall": 91.3,
+      "especificidad": 89.32,
+      "f1": 80.22,
+      "matriz_confusion": {
+        "tn": 978,
+        "fp": 117,
+        "fn": 28,
+        "tp": 294
+      }
+    },
+    "KNeighborsClassifier": {
+      "pr_auc": 75.99,
+      "roc_auc": 89.42,
+      "accuracy": 85.96,
+      "precision": 85.55,
+      "recall": 45.96,
+      "especificidad": 97.72,
+      "f1": 59.8,
+      "matriz_confusion": {
+        "tn": 1070,
+        "fp": 25,
+        "fn": 174,
+        "tp": 148
+      }
+    },
+    "RandomForestClassifier": {
+      "pr_auc": 87.7,
+      "roc_auc": 95.76,
+      "accuracy": 90.26,
+      "precision": 83.09,
+      "recall": 71.74,
+      "especificidad": 95.71,
+      "f1": 77.0,
+      "matriz_confusion": {
+        "tn": 1048,
+        "fp": 47,
+        "fn": 91,
+        "tp": 231
+      }
+    }
+  },
+  "bootstrap_test_temporal_LinearSVC": {
+    "metodo": "Bootstrap agrupado por id_producto (500 remuestreos válidos)",
+    "n_grupos_test": 390,
+    "limitacion": "El test temporal cubre 6 semanas (2026-05-24 a 2026-06-28); la variabilidad estacional de largo plazo no se captura en 26 semanas sintéticas.",
+    "recall": {
+      "media": 91.16,
+      "ic95_inf": 88.24,
+      "ic95_sup": 94.26
+    },
+    "precision": {
+      "media": 71.52,
+      "ic95_inf": 67.39,
+      "ic95_sup": 75.49
+    },
+    "f1": {
+      "media": 80.13,
+      "ic95_inf": 77.08,
+      "ic95_sup": 83.08
+    },
+    "pr_auc": {
+      "media": 89.23,
+      "ic95_inf": 86.37,
+      "ic95_sup": 91.61
+    }
+  },
+  "permutacion_LinearSVC_top10": [
+    {
+      "variable": "presion_reposicion",
+      "importancia_pr_auc": 0.6242
+    },
+    {
+      "variable": "stock_actual",
+      "importancia_pr_auc": 0.4208
+    },
+    {
+      "variable": "ventas_prom_diaria_30d",
+      "importancia_pr_auc": 0.2614
+    },
+    {
+      "variable": "stock_minimo",
+      "importancia_pr_auc": 0.231
+    },
+    {
+      "variable": "ventas_ult_7d",
+      "importancia_pr_auc": 0.1933
+    },
+    {
+      "variable": "lead_time_dias",
+      "importancia_pr_auc": 0.1018
+    },
+    {
+      "variable": "ratio_stock_minimo",
+      "importancia_pr_auc": 0.0796
+    },
+    {
+      "variable": "promocion_activa",
+      "importancia_pr_auc": 0.06
+    },
+    {
+      "variable": "cobertura_dias",
+      "importancia_pr_auc": 0.0413
+    },
+    {
+      "variable": "pedido_en_transito",
+      "importancia_pr_auc": 0.0402
+    }
+  ],
+  "ablacion_LinearSVC": {
+    "sin_cobertura_dias": {
+      "variables_excluidas": [
+        "cobertura_dias"
+      ],
+      "pr_auc": 89.21,
+      "roc_auc": 96.01,
+      "accuracy": 89.77,
+      "precision": 71.64,
+      "recall": 90.99,
+      "especificidad": 89.41,
+      "f1": 80.16,
+      "matriz_confusion": {
+        "tn": 979,
+        "fp": 116,
+        "fn": 29,
+        "tp": 293
+      }
+    },
+    "sin_cobertura_y_presion": {
+      "variables_excluidas": [
+        "cobertura_dias",
+        "presion_reposicion"
+      ],
+      "pr_auc": 87.98,
+      "roc_auc": 95.71,
+      "accuracy": 88.21,
+      "precision": 67.9,
+      "recall": 91.3,
+      "especificidad": 87.31,
+      "f1": 77.88,
+      "matriz_confusion": {
+        "tn": 956,
+        "fp": 139,
+        "fn": 28,
+        "tp": 294
+      }
+    },
+    "sin_todas_derivadas_ratio": {
+      "variables_excluidas": [
+        "cobertura_dias",
+        "ratio_stock_minimo",
+        "presion_reposicion"
+      ],
+      "pr_auc": 88.55,
+      "roc_auc": 95.82,
+      "accuracy": 87.72,
+      "precision": 66.67,
+      "recall": 91.93,
+      "especificidad": 86.48,
+      "f1": 77.28,
+      "matriz_confusion": {
+        "tn": 947,
+        "fp": 148,
+        "fn": 26,
+        "tp": 296
+      }
+    }
+  },
+  "comparacion_umbrales_validacion": {
+    "nota": "Umbrales evaluados únicamente sobre folds de validación cronológica (Semanas 9-20), nunca sobre test.",
+    "RandomForest_umbrales": [
+      {
+        "umbral": 0.25,
+        "recall": 90.73,
+        "precision": 56.49,
+        "f1": 69.63
+      },
+      {
+        "umbral": 0.3,
+        "recall": 87.34,
+        "precision": 60.05,
+        "f1": 71.17
+      },
+      {
+        "umbral": 0.35,
+        "recall": 84.67,
+        "precision": 63.42,
+        "f1": 72.52
+      },
+      {
+        "umbral": 0.4,
+        "recall": 80.93,
+        "precision": 66.37,
+        "f1": 72.93
+      },
+      {
+        "umbral": 0.5,
+        "recall": 71.84,
+        "precision": 73.41,
+        "f1": 72.61
+      }
+    ],
+    "LinearSVC_calibrado_umbrales": [
+      {
+        "umbral": 0.25,
+        "recall": 88.95,
+        "precision": 59.98,
+        "f1": 71.64
+      },
+      {
+        "umbral": 0.3,
+        "recall": 86.1,
+        "precision": 63.14,
+        "f1": 72.85
+      },
+      {
+        "umbral": 0.35,
+        "recall": 82.71,
+        "precision": 65.72,
+        "f1": 73.24
+      },
+      {
+        "umbral": 0.4,
+        "recall": 77.36,
+        "precision": 68.67,
+        "f1": 72.76
+      },
+      {
+        "umbral": 0.5,
+        "recall": 70.77,
+        "precision": 75.33,
+        "f1": 72.98
+      }
+    ]
+  },
+  "decision_seleccion": {
+    "modelo_seleccionado": "LinearSVC",
+    "criterio_previo_recall_val_pct": 85.0,
+    "recall_validacion_alcanzado_pct": 90.98,
+    "cumple_criterio_validacion": true,
+    "justificacion": "LinearSVC supera el umbral propuesto del 85 % de Recall en validación cronológica (90.98 % +/- 2.38 %) y alcanza el mayor PR-AUC (89.23 %), ROC-AUC (96.03 %), Recall (91.30 %) y F1 (80.22 %) en el test temporal independiente (Semanas 21-26), superando ampliamente a DummyClassifier. En ablación, al retirar cobertura_dias y presion_reposicion el modelo mantiene señal (Recall=91.30 %, PR-AUC=87.98 %), aunque las derivadas capturan directamente la estructura multiplicativa stock/demanda del generador sintético."
+  },
+  "comparacion_historica_separada": {
+    "descripcion": "Reproducción sobre matrices históricas de Fase 3 (partición aleatoria estratificada 80/20: 4.800 train / 1.200 test, 32 predictores ya transformados).",
+    "nota_diferencias": "Dummy, LinearSVC y KNN coinciden exactamente con los informes de Fases 4 y 5. RandomForestClassifier presenta variación mínima (PR-AUC 85,61 % vs 86,10 %) debido a que el informe histórico no fijó random_state y se ejecutó en scikit-learn 1.8.0.",
+    "train_filas": 4800,
+    "test_filas": 1200,
+    "test_positivos": 256,
+    "modelos": {
+      "DummyClassifier": {
+        "pr_auc": 21.33,
+        "roc_auc": 50.0,
+        "accuracy": 78.67,
+        "precision": 0.0,
+        "recall": 0.0,
+        "especificidad": 100.0,
+        "f1": 0.0,
+        "matriz_confusion": {
+          "tn": 944,
+          "fp": 0,
+          "fn": 256,
+          "tp": 0
+        }
+      },
+      "LinearSVC": {
+        "pr_auc": 85.22,
+        "roc_auc": 93.82,
+        "accuracy": 87.33,
+        "precision": 65.2,
+        "recall": 87.11,
+        "especificidad": 87.39,
+        "f1": 74.58,
+        "matriz_confusion": {
+          "tn": 825,
+          "fp": 119,
+          "fn": 33,
+          "tp": 223
+        }
+      },
+      "KNeighborsClassifier": {
+        "pr_auc": 75.59,
+        "roc_auc": 88.37,
+        "accuracy": 87.25,
+        "precision": 83.23,
+        "recall": 50.39,
+        "especificidad": 97.25,
+        "f1": 62.77,
+        "matriz_confusion": {
+          "tn": 918,
+          "fp": 26,
+          "fn": 127,
+          "tp": 129
+        }
+      },
+      "RandomForestClassifier": {
+        "pr_auc": 85.61,
+        "roc_auc": 94.29,
+        "accuracy": 89.17,
+        "precision": 76.92,
+        "recall": 70.31,
+        "especificidad": 94.28,
+        "f1": 73.47,
+        "matriz_confusion": {
+          "tn": 890,
+          "fp": 54,
+          "fn": 76,
+          "tp": 180
+        }
+      }
+    }
+  },
+  "ejemplos_ui": {
+    "riesgo_alto": {
+      "id_registro": "R000286",
+      "fecha_corte": "2026-05-24",
+      "id_producto": "P0164",
+      "categoria": "Ferretería",
+      "clase_abc": "C",
+      "bodega": "Bodega Sur",
+      "id_proveedor": "PRV016",
+      "nit": "845946873-2",
+      "stock_actual": 22.0,
+      "stock_minimo": 17.0,
+      "ventas_prom_diaria_30d": 3.24,
+      "ventas_ult_7d": 3.51,
+      "promocion_activa": 0,
+      "pedido_en_transito": 0,
+      "lead_time_dias": 13.0,
+      "lead_time_std_dias": 2.35,
+      "tasa_incumplimiento_prov": 0.015,
+      "dias_desde_ultima_reposicion": 1,
+      "mermas_30d_unid": 0.0,
+      "ajustes_manuales_30d": 2,
+      "costo_unitario": 14194.0
+    },
+    "estable": {
+      "id_registro": "R000047",
+      "fecha_corte": "2026-05-24",
+      "id_producto": "P0394",
+      "categoria": "Papelería",
+      "clase_abc": "C",
+      "bodega": "Bodega Oriente",
+      "id_proveedor": "PRV045",
+      "nit": "878320078-8",
+      "stock_actual": 202.0,
+      "stock_minimo": 171.0,
+      "ventas_prom_diaria_30d": 25.13,
+      "ventas_ult_7d": 31.06,
+      "promocion_activa": 0,
+      "pedido_en_transito": 1,
+      "lead_time_dias": 8.0,
+      "lead_time_std_dias": 1.07,
+      "tasa_incumplimiento_prov": 0.155,
+      "dias_desde_ultima_reposicion": 12,
+      "mermas_30d_unid": 4.0,
+      "ajustes_manuales_30d": 0,
+      "costo_unitario": 3357.0
+    }
+  },
+  "limitaciones": [
+    "Datos 100 % sintéticos generados por 01_generar_dataset.py (26 semanas, 400 productos, 60 proveedores).",
+    "El mes 6 (junio) aparece en test temporal (Semanas 21-26) y no en train (Semanas 1-20).",
+    "LinearSVC no entrega probabilidades calibradas de forma nativa; la interfaz muestra diagnóstico binario sin exponer decision_function como probabilidad.",
+    "Las derivadas cobertura_dias y presion_reposicion reflejan directamente la estructura stock/demanda del generador sintético.",
+    "Sin conexión ERP/WMS, persistencia operativa ni control de acceso empresarial."
+  ]
+}

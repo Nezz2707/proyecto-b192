@@ -1,0 +1,5 @@
+id_registro,fecha_corte,id_producto,categoria,clase_abc,bodega,id_proveedor,nit,stock_actual,stock_minimo,ventas_prom_diaria_30d,ventas_ult_7d,promocion_activa,pedido_en_transito,lead_time_dias,lead_time_std_dias,tasa_incumplimiento_prov,dias_desde_ultima_reposicion,mermas_30d_unid,ajustes_manuales_30d,costo_unitario
+R000286,2026-05-24,P0164,Ferretería,C,Bodega Sur,PRV016,845946873-2,22.0,17.0,3.24,3.51,0,0,13.0,2.35,0.015,1,0.0,2,14194.0
+R000047,2026-05-24,P0394,Papelería,C,Bodega Oriente,PRV045,878320078-8,202.0,171.0,25.13,31.06,0,1,8.0,1.07,0.155,12,4.0,0,3357.0
+R000339,2026-05-24,P0142,Papelería,B,Bodega Sur,PRV032,837397550-9,133.0,173.0,33.97,30.72,0,0,5.0,1.46,0.239,31,6.0,1,5861.0
+R000104,2026-05-24,P0041,Bebidas,C,Bodega Sur,PRV009,,421.0,135.0,19.59,16.3,0,0,14.0,2.71,0.246,14,4.0,4,3566.0

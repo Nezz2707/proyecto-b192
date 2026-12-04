@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Predicción por Lote (CSV) — Prototipo B192{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <h2>Predicción por lote mediante archivo CSV</h2>
+    <p>Cargue un archivo <code>.csv</code> en codificación <strong>UTF-8</strong> (separado por coma) con datos crudos en unidades operativas reales. Los archivos se procesan exclusivamente en memoria y no se almacenan en el servidor.</p>
+  </div>
+  <div class="action-chips">
+    <a href="{{ url_for('descargar_plantilla') }}" class="btn btn-outline">Descargar plantilla CSV con ejemplos</a>
+  </div>
+</section>
+
+<div class="card">
+  <h3>Carga y validación de archivo</h3>
+  <p class="muted">Límites documentados: tamaño máximo <strong>{{ max_mb }} MB</strong> y hasta <strong>{{ max_filas }} filas</strong> por lote. No incluya la columna objetivo <code>quiebre_stock_7d</code> ni encabezados duplicados.</p>
+
+  <form id="form-lote" class="upload-form">
+    <div class="upload-row">
+      <input type="file" id="archivo-csv" name="archivo" accept=".csv,text/csv" required>
+      <button type="submit" class="btn btn-primary" id="btn-lote">Procesar lote CSV</button>
+      <span id="lote-loading" class="loading-pill hidden" aria-live="polite">Validando y clasificando lote...</span>
+    </div>
+  </form>
+
+  <div id="lote-feedback" class="mt-1" aria-live="polite"></div>
+</div>
+
+<section id="lote-resultados-panel" class="card mt-15 hidden" aria-live="polite">
+  <div class="results-header">
+    <div>
+      <h3>Resumen del lote clasificado</h3>
+      <p class="muted" id="lote-meta-info"></p>
+    </div>
+    <button type="button" class="btn btn-secondary" id="btn-descargar-csv">Descargar resultados CSV</button>
+  </div>
+
+  <div class="kpi-grid" id="lote-kpis"></div>
+
+  <div class="table-wrap mt-1">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fila</th>
+          <th>ID Registro</th>
+          <th>Fecha Corte</th>
+          <th>Producto</th>
+          <th>Bodega</th>
+          <th>Proveedor</th>
+          <th>Clase</th>
+          <th>Diagnóstico</th>
+        </tr>
+      </thead>
+      <tbody id="lote-tbody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
